@@ -20,3 +20,4 @@ This repository contains my JavaScript practice tasks and mini-projects complete
 
 ## Mini Project
 Expense Tracker – A simple application to manage expenses using HTML, Tailwind CSS, and JavaScript.
+
