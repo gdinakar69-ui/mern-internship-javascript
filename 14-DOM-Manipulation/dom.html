@@ -1,0 +1,122 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white text-black p-6">
+
+    <h1 class="text-3xl font-bold mb-6">
+        DOM Manipulation
+    </h1>
+
+    <!-- Task 1: Theme Toggle -->
+
+    <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">Task 1: Theme Toggle</h2>
+
+        <button id="themeBtn"
+            class="border px-4 py-2 rounded">
+            Toggle Theme
+        </button>
+    </section>
+
+
+    <!-- Task 2: Character Counter -->
+
+    <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">Task 2: Character Counter</h2>
+
+        <textarea
+            id="message"
+            class="border p-3 w-full rounded"
+            rows="4"
+            placeholder="Enter your message">
+        </textarea>
+
+        <p id="charCount" class="mt-2">
+            Characters: 0
+        </p>
+    </section>
+
+
+    <!-- Task 3: Product Cards -->
+
+    <section>
+        <h2 class="text-xl font-bold mb-3">Task 3: Product Cards</h2>
+
+        <div id="productContainer"
+            class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        </div>
+    </section>
+
+
+    <script>
+
+        // Task 1: Theme Toggle
+
+        const themeBtn = document.querySelector("#themeBtn");
+
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("bg-white");
+            document.body.classList.toggle("text-black");
+
+            document.body.classList.toggle("bg-gray-900");
+            document.body.classList.toggle("text-white");
+        });
+
+
+        // Task 2: Live Character Counter
+
+        const message = document.querySelector("#message");
+        const charCount = document.querySelector("#charCount");
+
+        message.addEventListener("input", () => {
+            charCount.textContent =
+                "Characters: " + message.value.length;
+        });
+
+
+        // Task 3: Render Products as Tailwind Cards
+
+        const products = [
+            { name: "Laptop", price: 50000 },
+            { name: "Mobile Phone", price: 20000 },
+            { name: "Headphones", price: 2000 }
+        ];
+
+        const productContainer =
+            document.querySelector("#productContainer");
+
+        products.forEach(product => {
+
+            const card = document.createElement("div");
+
+            card.className =
+                "border rounded-lg p-4 shadow";
+
+            card.innerHTML = `
+                <h3 class="text-lg font-bold">
+                    ${product.name}
+                </h3>
+
+                <p class="mt-2">
+                    Price: ₹${product.price}
+                </p>
+            `;
+
+            productContainer.append(card);
+
+        });
+
+    </script>
+
+</body>
+</html>
+```
