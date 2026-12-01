@@ -1,0 +1,154 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Storage</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body id="page" class="bg-white text-black p-6">
+
+    <h1 class="text-3xl font-bold mb-6">
+        Browser Storage
+    </h1>
+
+    <!-- Task 1: Save Selected Theme -->
+
+    <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">
+            Task 1: Theme Storage
+        </h2>
+
+        <button id="themeBtn"
+            class="border px-4 py-2 rounded">
+            Change Theme
+        </button>
+    </section>
+
+
+    <!-- Task 2: Page Visit Counter -->
+
+    <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">
+            Task 2: Page Visit Counter
+        </h2>
+
+        <p id="visitCount"></p>
+    </section>
+
+
+    <!-- Task 3: Preserve Form Values -->
+
+    <section>
+        <h2 class="text-xl font-bold mb-3">
+            Task 3: Session Storage
+        </h2>
+
+        <form id="userForm" class="space-y-3 max-w-md">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your name"
+                class="border p-2 w-full rounded">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                class="border p-2 w-full rounded">
+
+            <button type="button"
+                id="clearBtn"
+                class="border px-4 py-2 rounded">
+                Clear Form
+            </button>
+
+        </form>
+    </section>
+
+
+    <script>
+
+        // Task 1: Save and Apply Selected Theme
+
+        const page = document.querySelector("#page");
+        const themeBtn = document.querySelector("#themeBtn");
+
+        let currentTheme = localStorage.getItem("theme") || "light";
+
+        function applyTheme() {
+
+            if (currentTheme === "dark") {
+                page.classList.remove("bg-white", "text-black");
+                page.classList.add("bg-gray-900", "text-white");
+            } else {
+                page.classList.remove("bg-gray-900", "text-white");
+                page.classList.add("bg-white", "text-black");
+            }
+
+        }
+
+        applyTheme();
+
+        themeBtn.addEventListener("click", () => {
+
+            currentTheme = currentTheme === "light" ? "dark" : "light";
+
+            localStorage.setItem("theme", currentTheme);
+
+            applyTheme();
+
+        });
+
+
+        // Task 2: Page Visit Counter
+
+        let visits = Number(localStorage.getItem("visits") || 0);
+
+        visits++;
+
+        localStorage.setItem("visits", visits);
+
+        document.querySelector("#visitCount").textContent =
+            "You have visited this page " + visits + " times.";
+
+
+        // Task 3: Preserve Form Values using sessionStorage
+
+        const username = document.querySelector("#username");
+        const email = document.querySelector("#email");
+
+        username.value = sessionStorage.getItem("username") || "";
+        email.value = sessionStorage.getItem("email") || "";
+
+        username.addEventListener("input", () => {
+            sessionStorage.setItem("username", username.value);
+        });
+
+        email.addEventListener("input", () => {
+            sessionStorage.setItem("email", email.value);
+        });
+
+
+        // Clear Form
+
+        document.querySelector("#clearBtn").addEventListener("click", () => {
+
+            username.value = "";
+            email.value = "";
+
+            sessionStorage.removeItem("username");
+            sessionStorage.removeItem("email");
+
+        });
+
+    </script>
+
+</body>
+</html>
+```
